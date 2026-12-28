@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [配置模板](docs/FLCLASH.md) · [使用说明](docs/USAGE.md) · [安全](SECURITY.md) · [贡献](CONTRIBUTING.md)
 
-> 当前为 v0.1.0 初始预览版。已完成 Python 语法、模板 YAML 结构及敏感字段检查；尚未完成独立服务器端到端测试。不是 3X-UI、FlClash 或 Google 的官方项目。
+> 当前为 v0.1.0 初始预览版。维护者已在三台 Google Cloud VPS 上完成实机测试；另已完成 Python 语法、模板 YAML 结构及敏感字段检查。其他云厂商及完整独立回归测试尚未验证。不是 3X-UI、FlClash 或 Google 的官方项目。
 
 ## 它解决什么问题？
 
@@ -13,9 +13,9 @@
 | 特点 | 当前实现 |
 |---|---|
 | 部署入口 | 单个 Python 3 脚本 |
-| 服务平台 | Google Compute Engine，Ubuntu amd64 |
+| 服务平台 | Google Compute Engine，Ubuntu amd64（维护者已实测三台 GCE VPS） |
 | 管理面板 | 3X-UI，默认限制为本机访问 |
-| 客户端文件 | 生成 FlClash 可用的 YAML 配置（兼容性需实际验证） |
+| 客户端文件 | 生成 FlClash YAML 配置（其他客户端版本兼容性待验证） |
 | 模板内容 | 14 个策略组、28 个规则集、28 条规则 |
 | DNS 与网络 | Fake-IP DNS、TUN、IPv6 设置和嗅探配置 |
 | 私人信息 | 节点信息在运行时生成；仓库只保存占位符 |

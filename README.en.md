@@ -4,7 +4,7 @@ A small VPS configuration management project for Google Compute Engine and Ubunt
 
 [简体中文](README.md) · [Template overview](docs/FLCLASH.md) · [Usage and safety](docs/USAGE.md)
 
-**Status: v0.1.0 early preview.** Python syntax, YAML structure and key placeholder fields have been checked statically. An independent end-to-end server and client validation has not yet been performed. This is not an official Google, 3X-UI or FlClash project.
+**Status: v0.1.0 early preview.** Python syntax, YAML structure and key placeholder fields have been checked statically. The maintainer reports real-instance testing on three Google Cloud VPS instances. Other cloud providers and independent regression testing have not yet been validated. This is not an official Google, 3X-UI or FlClash project.
 
 ## Highlights
 

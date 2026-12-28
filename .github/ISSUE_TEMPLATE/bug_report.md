@@ -1,16 +1,20 @@
 ---
 name: Bug report
-about: Report a problem with a supported environment
+about: Report a deployment or configuration issue
 title: "[Bug] "
 labels: bug
 ---
 
-## 版本与环境
+## 环境
 
-## 问题描述
+- VPS 厂商：
+- Ubuntu 版本：
+- 脚本版本：
 
-## 预期行为
+## 复现步骤
 
-## 实际结果与脱敏日志
+## 实际结果与预期结果
 
-请勿提交服务器地址、密钥、账号、原始配置文件或其他敏感数据。
+## 脱敏日志
+
+请删除服务器地址、账号、密钥及客户端配置等敏感信息。

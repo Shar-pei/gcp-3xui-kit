@@ -1,23 +1,20 @@
 # GCP 3X-UI Kit
 
-A small VPS configuration management project for Google Compute Engine and Ubuntu amd64, with a Python entry point and an embedded FlClash configuration template.
+Install 3X-UI on a Google Cloud VPS and export a FlClash YAML profile with one Python script.
 
-[简体中文](README.md) · [Template overview](docs/FLCLASH.md) · [Usage and safety](docs/USAGE.md)
+[简体中文](README.md) | [Profile overview](docs/FLCLASH.md)
 
-**Status: v0.1.0 early preview.** Python syntax, YAML structure and key placeholder fields have been checked statically. The maintainer reports real-instance testing on three Google Cloud VPS instances. Other cloud providers and independent regression testing have not yet been validated. This is not an official Google, 3X-UI or FlClash project.
+**Requirements:** Google Compute Engine, Ubuntu x86_64, public IPv4 and sudo access. The maintainer has tested it on three Google Cloud VPS instances. Other providers are not supported yet.
 
+## Quick start
 
-## 🚀 Quick start
+### 1. Upload the script
 
-**Prerequisites:** An authorized Google Compute Engine Ubuntu amd64 VPS with a public IPv4 address and sudo access. Back up the instance and review the source and [security notes](SECURITY.md) before running the privileged script.
+Download [gcp-3xui.py](gcp-3xui.py) and upload it to your SSH user's home directory using the Google Cloud console SSH window.
 
-### 1. Download and upload
+### 2. Run
 
-Download [gcp-3xui.py](gcp-3xui.py) with that filename. In the Google Cloud console SSH window, use its upload-file control to place the script in your regular SSH user's home directory.
-
-### 2. Run the script
-
-Use the original entry point from your regular SSH account (not a root login):
+From your regular SSH account:
 
 ```bash
 cd ~
@@ -26,33 +23,37 @@ sudo apt-get install -y python3 curl ca-certificates
 sudo python3 -I gcp-3xui.py
 ```
 
-The script prints the generated configuration's full path when it completes.
+### 3. Download the configuration
 
-### 3. Download the generated profile
+The script prints the generated YAML file's full path. The default is:
 
-The default output is `~/FlClash-GCP-New.yaml`. If it already exists, a new filename with a random suffix is used.
+```
+~/FlClash-GCP-New.yaml
+```
+
+If the file already exists, the script generates a new name with a random suffix. List the available files with:
 
 ```bash
 ls -lh ~/FlClash-GCP-New*.yaml
 ```
 
-Use the SSH window's download-file control and enter the full path printed by the script. Save it on your own device and import it as a local file in FlClash. Keep the generated profile private because it contains real connection information.
+Use the SSH window's download-file control, enter the printed full path, and import the YAML as a local profile in FlClash.
 
+## FlClash template
 
-## Highlights
+- 14 proxy groups for media, AI services, games and network testing.
+- 28 rule providers and 28 rules.
+- Fake-IP DNS, TUN and traffic sniffing.
+- Per-instance node settings generated at runtime.
 
-- A single Python entry point for organizing VPS installation and client configuration.
-- Intended for a privately managed Google Compute Engine instance running Ubuntu amd64.
-- The bundled template contains one placeholder node, 14 proxy groups, 28 rule providers and 28 rules, with Fake-IP DNS and TUN configuration.
-- Server connection values are placeholders in source and generated at runtime.
-- Private outputs must remain local; do not post live credentials, generated profiles, logs or state files.
+## Notes
 
-## Usage boundary
+The script downloads the upstream 3X-UI installer and runs it with administrative privileges. Review the code, use your own authorized VPS, and back up existing services first. The management panel listens locally by default.
 
-Only use this project on infrastructure and networks that you own or are expressly authorized to administer. Review dependencies, backup the instance and validate in a disposable environment before applying changes. The usage document includes the original script entry point and output-file information.
+Keep generated YAML, panel credentials and state files private. This is an early preview; full regression testing is pending.
 
-## Contributing
+## Credits and license
 
-Open issues with reproducible, redacted information. Do not include live server profiles, secrets, private IP addresses or confidential logs.
+[3X-UI](https://github.com/MHSanaei/3x-ui) · [FlClash](https://github.com/concord-net/FlClash) · [Rule data](https://github.com/DustinWin/ruleset_geodata)
 
-Third-party components remain subject to their own licenses. Project-authored code and documentation are available under GPL-3.0; third-party resources remain subject to their own terms. See THIRD_PARTY.md.
+Project license: [GPL-3.0](LICENSE). Third-party components retain their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).

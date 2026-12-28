@@ -16,7 +16,7 @@ A small VPS configuration management project for Google Compute Engine and Ubunt
 
 ## Usage boundary
 
-Only use this project on infrastructure and networks that you own or are expressly authorized to administer. Review dependencies, backup the instance and validate in a disposable environment before applying changes. See the Chinese usage document for scope and safety information.
+Only use this project on infrastructure and networks that you own or are expressly authorized to administer. Review dependencies, backup the instance and validate in a disposable environment before applying changes. The usage document includes the original script entry point and output-file information.
 
 ## Contributing
 

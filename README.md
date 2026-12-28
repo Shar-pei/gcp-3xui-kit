@@ -6,6 +6,45 @@
 
 > 当前为 v0.1.0 初始预览版。维护者已在三台 Google Cloud VPS 上完成实机测试；另已完成 Python 语法、模板 YAML 结构及敏感字段检查。其他云厂商及完整独立回归测试尚未验证。不是 3X-UI、FlClash 或 Google 的官方项目。
 
+
+## 🚀 快速入门
+
+> 适用环境：你有权管理的 Google Cloud Ubuntu amd64 VPS，具备公网 IPv4 和 sudo 权限。推荐使用全新的、已备份的实例。脚本会以管理员权限修改系统；运行前请先审阅源码与[安全说明](SECURITY.md)。
+
+### 1. 下载并上传脚本
+
+打开 [gcp-3xui.py](gcp-3xui.py)，下载源码文件，保持文件名为 `gcp-3xui.py`。
+
+在 Google Cloud 控制台打开实例的 SSH 窗口，使用右上角的上传文件按钮，将脚本上传到普通 SSH 用户的主目录。
+
+### 2. 在 VPS 上运行
+
+在普通 SSH 用户（不要先切换为 root）下复制执行以下命令：
+
+```bash
+cd ~
+sudo apt-get update
+sudo apt-get install -y python3 curl ca-certificates
+sudo python3 -I gcp-3xui.py
+```
+
+脚本结束时会输出生成配置文件的完整路径。首次执行会修改系统，请勿在未经备份的关键实例直接运行。
+
+### 3. 获取 FlClash 配置文件
+
+默认生成 `~/FlClash-GCP-New.yaml`；如果文件已存在，将生成带随机后缀的另一个文件。
+
+查看生成文件：
+
+```bash
+ls -lh ~/FlClash-GCP-New*.yaml
+```
+
+在 Google Cloud SSH 窗口中选择下载文件，输入脚本运行结束时显示的完整路径。保存到自己的设备后，在 FlClash 中选择从本地文件导入，并检查客户端是否能正常识别配置。
+
+**注意：** 生成后的 YAML 包含真实节点信息，仅保存在自己的设备，不要上传 GitHub 或分享日志。
+
+
 ## 它解决什么问题？
 
 手动维护自己的 VPS 时，通常需要分别处理服务安装、面板配置，以及客户端配置文件的一致性。本项目提供单文件入口，保留源模板的实际配置结构，避免在多个文件之间手动搬运数据。

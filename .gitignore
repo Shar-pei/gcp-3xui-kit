@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.log
+state.json
+panel.txt
+install.sh
+FlClash-GCP-New*.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
